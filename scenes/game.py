@@ -6,7 +6,8 @@ from PySide6.QtWidgets import (QWidget,
                               QHBoxLayout,
                               QApplication
                               )
-from PySide6.QtCore import (Qt)
+from PySide6.QtCore import (Qt,
+                            QTimer)
 from PySide6.QtGui import (QPixmap,
                            QTransform,
                            QShortcut,
@@ -15,12 +16,13 @@ from PySide6.QtGui import (QPixmap,
 import random
 
 class Game(QWidget):
-    def __init__(self, operations, difficultyMenu, sceneChanger):
+    def __init__(self, operations, eyeball, difficultyMenu, sceneChanger):
         super().__init__()
         self.operations = operations
+        self.eyeball = eyeball
         self.difficultyMenu = difficultyMenu
         self.sceneChanger = sceneChanger
-
+        self.ground = 0.6
         self.defaultMaxNum = 10
         self.maxNum = self.defaultMaxNum
 
@@ -39,12 +41,14 @@ class Game(QWidget):
         self.rightSide = self.leftSide.transformed(self.transform)
         self.survivor.setPixmap(self.leftSide)
         self.survivorX = self.survivor.x()
-        self.survivorY = self.survivor.y() + 500
+        print(f"Survivor parent height: {self.survivor.parent().height()}")
+
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.setFocus(Qt.FocusReason.OtherFocusReason)
         self.userInput = QLineEdit()
         self.userInput.returnPressed.connect(self.enter)
         self.userInput.setAlignment(Qt.AlignCenter)
+        print(f"User input height: {self.userInput.height()}")
         self.a = QKeySequence()
 
         self.button = QPushButton("Enter")
@@ -56,6 +60,9 @@ class Game(QWidget):
         self.mainMenuButton = QPushButton("Main Menu")
         self.mainMenuButton.clicked.connect(self.mainMenu)
 
+        self.timer = QTimer()
+        self.timer.timeout.connect(self.enemyMovement)
+        self.timer.start(10)
         self.initUI()
         
     def initUI(self):
@@ -67,6 +74,7 @@ class Game(QWidget):
         self.l = QHBoxLayout()
         self.vbox.addLayout(self.l)
         self.l.addWidget(self.survivor)
+        self.l.addWidget(self.eyeball.character)
         self.vbox.addWidget(self.userInput)
         self.vbox.addWidget(self.button)
         
@@ -79,13 +87,20 @@ class Game(QWidget):
     
         self.hbox.addWidget(self.mainMenuButton)
         self.mainMenuButton.hide()
+    
     def keyPressEvent(self, event):
         
         key = event.key()
         if key == Qt.Key.Key_D:
             self.survivor.setPixmap(self.rightSide)
+            self.survivorW = self.survivor.parent().width() * 0.2
+            self.survivorH = self.survivor.parent().height() / 4.8
+            self.survivorY = (self.userInput.y() - self.survivorH)
             self.survivorX += 1
-            self.survivor.move(self.survivorX, self.survivorY)
+            self.survivor.setGeometry(self.survivorX, 
+                                      self.survivorY, 
+                                      self.survivorW, 
+                                      self.survivorH)
             print()
             print("Press D")
             print(self.survivorX)
@@ -93,8 +108,20 @@ class Game(QWidget):
             print(self.survivor.pos())
         elif key == Qt.Key.Key_A:
             self.survivorX -= 1
+            self.survivorY = self.sceneChanger.stack.height() * self.ground
             self.survivor.setPixmap(self.leftSide)
             self.survivor.move(self.survivorX, self.survivorY)
+    def enemyMovement(self):
+        #print(self.eyeball.character.pos())
+        #print(self.eyeball.character.width())
+        if self.eyeball.X >= self.eyeball.character.parent().width() - self.eyeball.character.width():
+            self.eyeball.forward = False
+            self.eyeball.move()
+        elif self.eyeball.X <= 0:
+            self.eyeball.forward = True
+            self.eyeball.move()
+        else:
+            self.eyeball.move()
     def enter(self, value=0):
         try:
             value = round(float(self.userInput.text()), 2)
