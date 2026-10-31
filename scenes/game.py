@@ -62,6 +62,7 @@ class Game(QWidget):
 
         self.timer = QTimer()
         self.timer.timeout.connect(self.enemyMovement)
+        self.timer.timeout.connect(self.enemyAttack)
         self.timer.start(10)
         self.initUI()
         
@@ -122,6 +123,15 @@ class Game(QWidget):
             self.eyeball.move()
         else:
             self.eyeball.move()
+    def enemyAttack(self):
+        self.randomShot = random.randint(1, 1000)
+        if self.randomShot == 1:
+            self.eyeball.shoot()
+            print(self.eyeball.bulletsOnScreen)
+        self.eyeball.bulletY -= 1
+        self.eyeball.bullet.setGeometry(50, 50, self.bulletX, self.bulletY)
+
+
     def enter(self, value=0):
         try:
             value = round(float(self.userInput.text()), 2)

@@ -13,6 +13,12 @@ class Characters(QLabel):
         self.character.setPixmap(self.model)
         self.HEIGHT = 100
         self.WIDTH = 100
+        self.bulletModel = QPixmap("images/StartButtonProblem.png")
+        self.bullet = QLabel()
+        self.bullet.setPixmap(self.bulletModel)
+        self.bulletX = 0
+        self.bulletY = 0
+        self.bulletsOnScreen = []
     def move(self):
         if self.isAlive == True:
             if self.forward == True:
@@ -21,7 +27,8 @@ class Characters(QLabel):
             elif self.forward == False:
                 self.X -= 1
                 self.character.setGeometry(self.X, self.Y, self.HEIGHT, self.WIDTH)
-        
+    def shoot(self):
+        self.bulletsOnScreen.append(self.bullet)
 class Eyeball(Characters):
     def __init__(self):
         super().__init__()
@@ -29,8 +36,4 @@ class Eyeball(Characters):
         self.model = QPixmap(self.eyeball)
         self.character.setPixmap(self.model)
         self.character.setGeometry(self.X, self.Y, self.HEIGHT, self.WIDTH)
-    def shoot(self):
-        self.blindFire = random.randrange(1, 1000)
 
-        if self.blindFire == 1:
-            pass
