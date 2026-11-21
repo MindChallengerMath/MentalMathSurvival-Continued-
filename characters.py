@@ -13,7 +13,7 @@ class Characters(QLabel):
         self.character.setPixmap(self.model)
         self.HEIGHT = 100
         self.WIDTH = 100
-        self.bulletModel = QPixmap("images/StartButtonProblem.png")
+        self.bulletModel = QPixmap("images/bullet.png")
         self.bullet = QLabel()
         self.bullet.setPixmap(self.bulletModel)
         self.bulletX = 0
@@ -29,6 +29,7 @@ class Characters(QLabel):
                 self.character.setGeometry(self.X, self.Y, self.HEIGHT, self.WIDTH)
     def shoot(self):
         self.bulletsOnScreen.append(self.bullet)
+        self.bulletsOnScreen[-1].setGeometry(self.bulletX, self.bulletY, 50, 50)
 class Eyeball(Characters):
     def __init__(self):
         super().__init__()
