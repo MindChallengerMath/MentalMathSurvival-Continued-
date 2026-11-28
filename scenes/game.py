@@ -101,28 +101,27 @@ class Game(QWidget):
         self.mainMenuButton.hide()
     
     def keyPressEvent(self, event):
-        
+        self.survivorSpeed = 6
         key = event.key()
         if key == Qt.Key.Key_D:
             self.survivor.setPixmap(self.rightSide)
             self.survivorW = self.survivor.parent().width() * 0.2
             self.survivorH = self.survivor.parent().height() / 4.8
             self.survivorY = (self.userInput.y() - self.survivorH)
-            self.survivorX += 3
+            self.survivorX += self.survivorSpeed
             self.survivor.setGeometry(self.survivorX, 
                                       self.survivorY, 
                                       self.survivorW, 
                                       self.survivorH)
-            print()
-            print("Press D")
-            print(self.survivorX)
-            print(self.survivorY)
-            print(self.survivor.pos())
+            if self.survivorX >= self.survivor.parent().width() - 50:
+                self.survivorX -= self.survivorSpeed
         elif key == Qt.Key.Key_A:
-            self.survivorX -= 3
+            self.survivorX -= self.survivorSpeed
             self.survivorY = self.sceneChanger.stack.height() * self.ground
             self.survivor.setPixmap(self.leftSide)
             self.survivor.move(self.survivorX, self.survivorY)
+            if self.survivorX <= 0:
+                self.survivorX += self.survivorSpeed
     def enemyMovement(self):
         #print(self.eyeball.character.pos())
         #print(self.eyeball.character.width())
@@ -146,14 +145,14 @@ class Game(QWidget):
         #    print(self.eyeball.bullet.pos())
         #if self.eyeball.bulletsOnScreen.count(self.eyeball.bullet) >= 1:
         if self.running == True:
-            self.bulletspeed = 1
+            self.bulletspeed = 2
             if self.eyeball.bulletY < 480:
                 self.eyeball.bulletY += self.bulletspeed
                 self.eyeball.bullet.setGeometry(self.eyeball.bulletX, self.eyeball.bulletY, 50, 50) 
             elif self.eyeball.bulletY >= 480:
                 self.eyeball.bulletY = self.eyeball.Y
                 self.eyeball.bulletX = self.eyeball.X
-                self.bulletspeed = random.uniform(1, 2)
+                self.bulletspeed = random.uniform(3, 5)
                 self.eyeball.bullet.setGeometry(self.eyeball.bulletX, self.eyeball.bulletY, 50, 50) 
             #   self.eyeball.bulletsOnScreen.pop()
             #   self.vbox.removeWidget(self.eyeball.bulletsOnScreen[0])
