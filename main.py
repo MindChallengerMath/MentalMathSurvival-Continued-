@@ -15,7 +15,7 @@ if __name__ == "__main__":
   sceneChanger = SceneChanger()
   height = sceneChanger.stack.height()
   operations = Operations()
-  eyeball = Eyeball()
+  eyeball = Eyeball() 
   mainMenu = MainMenu(sceneChanger)
   difficultyMenu = DifficultyMenu(sceneChanger)
   game = Game(operations, eyeball, difficultyMenu, sceneChanger)

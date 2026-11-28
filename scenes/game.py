@@ -46,16 +46,16 @@ class Game(QWidget):
 
         self.survivorW = self.survivor.parent().width() * 0.2
         self.survivorH = self.survivor.parent().height() / 4.8
-        self.survivorX += 1
+        self.survivorX = 0
 
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
-        self.setFocus(Qt.FocusReason.OtherFocusReason)
+        self.setFocus(Qt.FocusReason.OtherFocusReason) 
         self.userInput = QLineEdit()
         self.userInput.returnPressed.connect(self.enter)
         self.userInput.setAlignment(Qt.AlignCenter)
 
-        self.survivorY = (self.survivor.parent().y() - (self.survivor.parent().y() - self.userInput.y()))
-        self.survivor.setGeometry(0, 480, 50, 100)
+        self.survivorY = 400
+        
 
         print(f"User input height: {self.userInput.height()}")
         self.a = QKeySequence()
@@ -158,9 +158,7 @@ class Game(QWidget):
             #   self.eyeball.bulletsOnScreen.pop()
             #   self.vbox.removeWidget(self.eyeball.bulletsOnScreen[0])
             if self.eyeball.bulletY >= self.survivorY and self.eyeball.bulletX >= self.survivorX and self.eyeball.bulletX <= self.survivorX + 50:
-                self.eyeball.bulletX = 0
-                self.eyeball.bulletY = 0
-                self.survivorX = 0
+
                 self.lose()
            
 
@@ -186,6 +184,9 @@ class Game(QWidget):
             self.userInput.setText("This is not a number")
     def lose(self):
         self.running = False
+        self.eyeball.bulletX = 0
+        self.eyeball.bulletY = 0
+        self.survivorX = 0
         self.survivor.hide()
         self.eyeball.character.hide()
         self.eyeball.bullet.hide()
